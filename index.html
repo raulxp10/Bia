@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030711"><title>B.I.S. 2.0 — Brazil Identity Search</title>
+<style>
+:root{--bg:#030711;--panel:#08182b;--line:#155080;--cyan:#42dcff;--blue:#1687ff;--muted:#91abc5;--text:#eaf6ff;--green:#59e0b3;--red:#ff788c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#0a3158,var(--bg) 58%);color:var(--text);font:15px system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1000px;margin:auto;padding:24px 16px 55px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;gap:12px}.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border:1px solid var(--cyan);border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-size:22px;font-weight:900;box-shadow:0 0 24px #1687ff44}h1{font-size:24px;letter-spacing:.12em;color:var(--cyan);margin:0}.sub,.muted{color:var(--muted);font-size:12px}.status{border:1px solid #236c5b;color:var(--green);border-radius:99px;padding:6px 10px;font-size:11px}
+.hero{padding:28px 0 22px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--cyan)}h2{font-size:clamp(26px,5vw,40px);line-height:1.12;margin:9px 0}.hero p{max-width:700px;color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.card{background:linear-gradient(145deg,#0a1e34,#050d1a);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 14px 40px #0005}.card h3{font-size:14px;letter-spacing:.1em;margin:0 0 15px;color:#cceaff}
+label{display:block;color:var(--muted);font-size:12px;margin:13px 0 7px}input,select{width:100%;padding:13px;border:1px solid #1b5685;border-radius:10px;background:#030c18;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #42dcff1c}
+button{border:1px solid var(--blue);border-radius:10px;padding:11px 15px;background:linear-gradient(135deg,#0878db,#0754a6);color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#07172a;border-color:#28577c;color:#c6e4ff}button:disabled{opacity:.5;cursor:wait}.actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}
+.notice{border:1px solid #755c2d;background:#211a0d;color:#ffdfa7;padding:12px;border-radius:11px;font-size:12px;margin-top:15px}
+.tile{padding:12px;border:1px solid #174367;border-radius:11px;background:#061426;margin:8px 0}.tile b{display:block;color:var(--cyan);font-size:13px}.tile span{font-size:11px;color:var(--muted)}
+#output{display:none;margin-top:16px}.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #173650}.row:last-child{border:0}.row span{color:var(--muted)}.row strong{text-align:right;overflow-wrap:anywhere}.error{color:var(--red)}.success{color:var(--green)}
+footer{text-align:center;color:#718da9;font-size:11px;margin-top:24px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.card{padding:16px}.top{align-items:flex-start}.status{white-space:nowrap}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">B.</div><div><h1>B.I.S. 2.0</h1><div class="sub">BRAZIL IDENTITY SEARCH · PUBLIC DATA</div></div></div><div class="status">● API READY</div></header>
+<section class="hero"><div class="eyebrow">LIVE LOOKUP • PUBLIC BUSINESS RECORDS</div><h2>Consultas reais.<br><span style="color:var(--cyan)">Fontes identificadas.</span></h2><p>Versão hospedável com backend. Consulta cadastral de empresas por CNPJ através da BrasilAPI. Não pesquisa dados privados de pessoas.</p></section>
+<main class="layout">
+<section class="card"><h3>⌕ CONSULTA DE CNPJ</h3>
+<form id="form"><label for="cnpj">CNPJ DA EMPRESA</label><input id="cnpj" inputmode="numeric" autocomplete="off" maxlength="18" placeholder="00.000.000/0001-00" required>
+<div class="actions"><button id="submit" type="submit">CONSULTAR API</button><button class="secondary" type="reset">LIMPAR</button></div></form>
+<div id="output" class="tile" aria-live="polite"></div>
+<div class="notice"><b>Privacidade:</b> a consulta retorna somente campos cadastrais da empresa. O site descarta quadro societário e dados de pessoas físicas, como CPF de sócios. Não consulta bases vazadas.</div>
+</section>
+<aside class="card"><h3>▣ MÓDULOS</h3>
+<div class="tile"><b>01 / CNPJ AO VIVO</b><span>Consulta pontual à API pública BrasilAPI.</span></div>
+<div class="tile"><b>02 / VALIDAÇÃO LOCAL</b><span>Checagem básica do formato digitado.</span></div>
+<div class="tile"><b>03 / RELATÓRIO</b><span>Exportação TXT do resultado empresarial.</span></div>
+<div class="tile"><b>04 / PRIVACIDADE</b><span>Sem histórico, banco de dados ou perfis pessoais.</span></div>
+<h3 style="margin-top:20px">STATUS</h3><div class="row"><span>Hospedagem</span><strong>Vercel</strong></div><div class="row"><span>Backend</span><strong>Function API</strong></div><div class="row"><span>Fonte</span><strong>BrasilAPI</strong></div><div class="row"><span>Armazenamento</span><strong>Desativado</strong></div>
+</aside></main><footer>B.I.S. 2.0 · Protótipo de consulta empresarial. Dados sujeitos à disponibilidade e atualização da fonte.</footer></div>
+<script>
+const $=s=>document.querySelector(s);let lastReport='';
+function digits(s){return s.replace(/\D/g,'')}
+function esc(s){return String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function field(label,value){return `<div class="row"><span>${label}</span><strong>${esc(value)}</strong></div>`}
+$('#form').addEventListener('submit',async e=>{
+ e.preventDefault();const raw=$('#cnpj').value.trim();const id=digits(raw);const out=$('#output');const btn=$('#submit');
+ if(id.length!==14){out.style.display='block';out.innerHTML='<b class="error">Formato inválido:</b> informe um CNPJ com 14 dígitos.';return}
+ btn.disabled=true;btn.textContent='CONSULTANDO…';out.style.display='block';out.textContent='Conectando à fonte pública…';
+ try{
+  const res=await fetch('/api/cnpj?numero='+encodeURIComponent(id),{headers:{'Accept':'application/json'}});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||'Não foi possível concluir a consulta.');
+  const rows=[
+   ['Razão social',data.razao_social],['Nome fantasia',data.nome_fantasia],['CNPJ',data.cnpj],
+   ['Situação cadastral',data.descricao_situacao_cadastral],['Data da situação',data.data_situacao_cadastral],
+   ['Natureza jurídica',data.natureza_juridica],['Porte',data.porte],['Atividade principal',data.cnae_fiscal_descricao],
+   ['Município / UF',[data.municipio,data.uf].filter(Boolean).join(' / ')],['CEP comercial',data.cep]
+  ];
+  out.innerHTML='<b class="success">CONSULTA CONCLUÍDA — DADOS EMPRESARIAIS</b>'+rows.map(([k,v])=>field(k,v)).join('')+'<p class="muted">Fonte: BrasilAPI / Minha Receita. Consulta não confirma vínculo pessoal nem titularidade de dados.</p>';
+  lastReport='B.I.S. 2.0 — RELATÓRIO EMPRESARIAL\nData: '+new Date().toLocaleString('pt-BR')+'\n'+rows.map(([k,v])=>k+': '+(v??'—')).join('\n')+'\nFonte: https://brasilapi.com.br/';
+ }catch(err){out.innerHTML='<b class="error">ERRO NA CONSULTA</b><p>'+esc(err.message)+'</p><p class="muted">Confira o CNPJ e tente novamente mais tarde.</p>';lastReport=''}
+ finally{btn.disabled=false;btn.textContent='CONSULTAR API'}
+});
+$('#form').addEventListener('reset',()=>{setTimeout(()=>{$('#output').style.display='none';lastReport=''},0)});
+const exportBtn=document.createElement('button');exportBtn.className='secondary';exportBtn.textContent='EXPORTAR TXT';exportBtn.style.display='none';$('#output').after(exportBtn);
+exportBtn.addEventListener('click',()=>{if(!lastReport)return;const a=document.createElement('a');const u=URL.createObjectURL(new Blob([lastReport],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='bis-relatorio-empresa.txt';a.click();URL.revokeObjectURL(u)});
+const observer=new MutationObserver(()=>{exportBtn.style.display=lastReport?'inline-flex':'none'});observer.observe($('#output'),{childList:true,subtree:true,characterData:true});
+</script></body></html>
